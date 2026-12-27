@@ -1,0 +1,17 @@
+// okuma sayfası için dış kareler (ultra, 1920x1080)
+await p.addScriptTag({path:YARDIM}); await p.evaluate(()=>{ G.save=()=>{}; document.getElementById('ui').style.display='none'; E.pxCap=1; E.dyn=1; E.noAdapt=true; E.resize(); G.tags=()=>{}; });
+const cek=async(n,fn)=>{ await p.evaluate(fn); await p.evaluate(()=>E.render()); await p.screenshot({path:CIKTI+'sayfa/'+n+'.png'}); console.log(n); };
+const sadece=(process.env.SADECE||'').split(',').filter(Boolean); const ister=n=>!sadece.length||sadece.includes(n);
+// vapur siste
+if(ister('vapur')) await cek('vapur',()=>{ const T=E.T,F=E.ferry; E.setTime(20.4); E.pl.place(0,H(0,200)+.05,200,3); const px=-52,pz=372; F.position.set(px,-.05,pz); const d=new T.Vector3(4-px,0,130-pz).normalize(), r=new T.Vector3(-d.z,0,d.x); F.rotation.set(.01,Math.atan2(-d.z,d.x)-.12,0); const az=Math.atan2(4-px,130-pz)-.06; const y=.2,c=Math.sqrt(1-y*y); E.sky.ayDir.set(Math.sin(az)*c,y,Math.cos(az)*c); const y2=.5,c2=Math.sqrt(1-y2*y2); E.sky.moonDir.set(Math.sin(az)*c2,y2,Math.cos(az)*c2); E.setTime(20.4); E.bird.mode='git'; E.bird.goal=new T.Vector3(px,9,pz).addScaledVector(d,14).addScaledVector(r,6); E.bird.k=20; E.cam.cut({pos:new T.Vector3(px,8.2,pz).addScaledVector(d,-40).addScaledVector(r,22),look:new T.Vector3(px,13,pz).addScaledVector(d,60).addScaledVector(r,17),fov:44,speed:99},true); for(let i=0;i<40;i++) adim(1); });
+await p.evaluate(()=>{ E.sky.ayDir.set(-0.245,0.272,-0.93).normalize(); E.sky.moonDir.set(-0.2,0.62,-0.76).normalize(); E.ferry.position.set(TT.M.vapur.p.x,0,TT.M.vapur.p.z); E.ferry.rotation.set(0,0,0); E.setTime(21.6); E.bird.mode='izle'; });
+const yer=(id,a,b,f=46,pl)=>`(()=>{ const e=TT.EV['${id}'],s=Math.sin(e.ry),c=Math.cos(e.ry),w=(x,y,z)=>new E.T.Vector3(e.x+x*c+z*s,e.y+y,e.z-x*s+z*c); const p=w(${pl[0]},0.15,${pl[1]}); E.pl.place(p.x,E.world.floor(p.x,p.z,p.y+1.5)+.03,p.z,e.ry+${pl[2]}); E.cam.cut({pos:w(${a}),look:w(${b}),fov:${f},speed:99},true); for(let i=0;i<50;i++) adim(1); })()`;
+if(ister('meydan')) await cek('meydan',()=>{ const T=E.T; E.pl.place(-1.8,H(-1.8,184.5)+.03,184.5,Math.PI+.12); E.cam.cut({pos:new T.Vector3(-0.6,6.6,193),look:new T.Vector3(-8.2,14.2,130),fov:56,speed:99},true); for(let i=0;i<50;i++) adim(1); });
+if(ister('cadir')) await cek('cadir',yer('cadir','2.6,2.3,10.4','-0.5,2.4,0',46,[-2.3,5.2,3.4]));
+if(ister('kapi')) await cek('kapi',yer('kapi','1.9,2.5,6.9','-0.35,1.75,-1',62,[-2.2,2.4,2.8]));
+if(ister('sahne')) await cek('sahne',`(()=>{ const n=G.npc; n.tarik.p.pose='sevin'; n.tarik.pose='sevin'; n.deniz.p.pose='bel'; n.deniz.pose='bel'; for(const q of G.seyirci) q.pose='alkis'; })();`+yer('sahne','4.6,3.4,11.6','-0.4,2.5,-1',48,[2.6,6.6,3.3]));
+if(ister('kuyu')) await cek('kuyu',yer('kuyu','4.2,2.3,7.4','-0.4,1.6,-0.6',48,[-2.2,3.4,2.7]));
+if(ister('safakkapi')) await cek('safakkapi',yer('safak','4.2,3.4,11.4','-0.6,3.9,-1',54,[-1.8,4.6,3.3]));
+if(ister('cark')) await cek('cark',yer('cark','4.6,2.4,9.8','0,2.7,-0.6',48,[-2.6,3.7,2.7]));
+if(ister('mezar')) await cek('mezar',yer('mezar','4.4,2.6,9.8','-0.6,1.0,0',50,[0.2,4.2,3.2]));
+if(ister('yildirim')) await cek('yildirim',()=>{ const T=E.T; G.S.kart=['tiran']; G.tasi('tiran'); G.guc.cd=0; E.pl.place(26,H(26,238)+.03,238,1.0); const q=E.pl.pos; E.cam.cut({pos:new T.Vector3(q.x-5,q.y+2,q.z-3),look:new T.Vector3(q.x+30,11,q.z+32),fov:58,speed:99},true); adim(10); G.guc.bak=()=>({p:new T.Vector3(60,0,284),d:50,hit:true}); G.guc.parla=()=>{}; G.guc.kullan(); adim(2); });

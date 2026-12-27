@@ -1,0 +1,4 @@
+// genel görünümler: başlık açısı, iskele, meydan, yollar taşları, tepe, kıyı
+await p.evaluate(()=>{ G.ui.r.style.display='none'; });
+const G_=[['iskele',[3,4.5,262],[-3,10,120],58],['meydan',[16,8.4,196],[-6,17,120],60],['bulvar',[0,8.6,141],[0,20,60],58],['tepe',[-196,68,-108],[-40,10,120],58],['kiyi',[60,3.2,262],[-30,14,120],58],['gozlemden',[116,99,-240],[0,8,180],58],['mahalle',[96,14,176],[150,16,120],58],['deniz',[-10,14,420],[0,20,100],52],['meclisici',[0,17,80],[0,17,50],66]];
+for(const [n,a,b,f] of G_){ await p.evaluate(([a,b,f])=>{ const T=E.T; E.pl.place(a[0]+Math.sign(b[0]-a[0])*2, H(a[0],a[2]-4), a[2]-4, 3.1); const c={pos:new T.Vector3(...a),look:new T.Vector3(...b),fov:f,speed:99}; E.cam.cut(c,true); for(let i=0;i<20;i++) TT.tick(1/30); },[a,b,f]); await shot('g-'+n); }

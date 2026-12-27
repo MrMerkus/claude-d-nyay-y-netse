@@ -1,0 +1,9 @@
+// açılış: gerçek zamanlı akış, üç ekran boyu
+const play=require('./play.cjs'); const [w,h,tag,touch]=[+(process.argv[2]||1280),+(process.argv[3]||720),process.argv[4]||'d',process.argv[5]==='t'];
+play(async k=>{ const {p}=k; p.setDefaultTimeout(600000); await k.run(1.5); await k.shot(tag+'0');
+ await p.evaluate(()=>{ [...document.querySelectorAll('#acilis .dug')].find(b=>b.textContent==='Ayarlar').click(); }); await p.waitForTimeout(500); await k.run(.2); await k.shot(tag+'1'); await p.evaluate(()=>G.ui.pop(true)); await p.waitForTimeout(200);
+ const drive=async(ms)=>{ const t0=Date.now(); while(Date.now()-t0<ms){ await k.run(.25,1/20); await p.waitForTimeout(20);} };
+ await p.evaluate(()=>document.querySelector('#acilis .dug').click()); await drive(2600); await k.shot(tag+'2');
+ await p.evaluate(()=>{ [...document.querySelectorAll('.pan .dug')].find(b=>b.textContent==='Rastgele').click(); }); await drive(400); await p.fill('#ad','Ada'); await k.shot(tag+'3'); await p.evaluate(()=>{ [...document.querySelectorAll('.pan .dug')].find(b=>b.textContent==='Vapura bin').click(); }); await drive(1600); await p.evaluate(()=>{G.ui.fast=true}); let n=4; for(let i=0;i<9;i++){ await drive(1500); const t=await p.evaluate(()=>document.querySelector('#soz .metin')?.textContent||''); if([0,1,3,5,7,8].includes(i)) await k.shot(tag+(n++)); console.log(i,t.slice(0,60)); if(!t) break; await p.evaluate(()=>G.ui.adv&&G.ui.adv()); }
+ for(let i=0;i<40;i++){ await drive(800); const f=await p.evaluate(()=>G.phase); if(i===2) await k.shot(tag+(n++)); if(f==='oyun') break; } await drive(2600); await k.shot(tag+(n++)); await drive(4500); await k.shot(tag+(n++)); console.log('son kare',n-1, await p.evaluate(()=>[E.pl.pos.toArray().map(v=>+v.toFixed(1)),G.phase,G.S.ad].join(' ')));
+},{w,h,q:process.env.QL||'orta',touch,dpr:+(process.env.DPR||1)}).then(e=>console.log('hata',e.length));

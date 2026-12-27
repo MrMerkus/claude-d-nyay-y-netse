@@ -1,0 +1,4 @@
+// ilk dakikaların kareleri: gerçek kamera, gerçek arayüz
+await p.addScriptTag({path:YARDIM}); await p.evaluate(()=>{ G.save=()=>{}; const p=G.E.pl; });
+const kare=async(n,x,z,a,pit=.16,s=1)=>{ await p.evaluate(([x,z,a,pit,s])=>{ E.pl.place(x,H(x,z)+.03,z,a); E.cam.yaw=a+Math.PI; E.cam.pitch=pit; adim(10); run(s,{y:1}); G.ui.toastOff(); G.fq=[]; G.ui.hush(); adim(2); },[x,z,a,pit,s]); await p.waitForTimeout(700); await shot('i-'+n); };
+await kare('1iskele',0,284,Math.PI); await kare('2yol',0,240,Math.PI); await kare('3cadir',3,206,Math.PI-.5); await kare('4meydan',2,186,Math.PI); await kare('5kule',-2,172,Math.PI+.9,.05); await kare('6bulvar',0,136,Math.PI); await kare('7meclis',0,92,Math.PI); await kare('8pazar',-62,218,-1.7); await kare('9sahil',36,240,1.9);

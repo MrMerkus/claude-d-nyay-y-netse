@@ -1,0 +1,9 @@
+await p.addScriptTag({path:YARDIM}); await p.evaluate(()=>{ G.save=()=>{}; const S=G.S; });
+await p.evaluate(()=>{ yanina('ozan',2.4); adim(20); }); await shot('u-1hud');
+await p.evaluate(async()=>{ window.q_=isle('kart:budala'); for(let i=0;i<30;i++){ adim(1); await bekle(5); } }); await p.waitForTimeout(1300); await shot('u-2kart');
+await p.evaluate(async()=>{ await ilerle(); await q_; adim(40); }); await p.waitForTimeout(700); await shot('u-3hudkart');
+await p.evaluate(async()=>{ const m=await import('/js/content/yollar.js'); const S=G.S; S.ad='Deniz'; S.kart=m.YOLLAR.slice(0,14).map(y=>y.id); S.sindi=['kapi','kizil','cark','olum','gunes','ay','dev']; S.kart=[...new Set([...S.kart,...S.sindi])]; S.rol={budala:1}; S.harf=[0,1,4]; S.lev=[0,3,5]; S.kedi=['uyku','kutu']; G.syncDone(); G.gucGoster(); const M=await import('/js/menus.js'); window.M_=M; M.defter(G,0); }); await p.waitForTimeout(500); await shot('u-4deste');
+await p.evaluate(()=>{ document.querySelectorAll('.deste button')[13].click(); }); await p.waitForTimeout(200); await shot('u-5detay');
+for(const [i,n] of [[1,'ada'],[2,'anayasa'],[3,'kitalar'],[4,'gunluk'],[7,'katip']]){ await p.evaluate(i=>document.querySelectorAll('.sek button')[i].click(),i); await p.waitForTimeout(120); await shot('u-6'+n); }
+await p.evaluate(()=>{ G.ui.pop(true); M_.harita(G); }); await p.waitForTimeout(300); await shot('u-7harita');
+await p.evaluate(async()=>{ G.ui.pop(true); const {YOL}=await import('/js/content/yollar.js'); G.ui.kartPanel(YOL('dev'),'sindi',G.S); }); await p.waitForTimeout(1300); await shot('u-8sindi');

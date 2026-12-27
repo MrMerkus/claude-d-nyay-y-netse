@@ -1,0 +1,16 @@
+{
+  "name": "yakamoz-araclar",
+  "private": true,
+  "description": "Oyunları yerelde açma, deneme ve okuma sayfalarını kurma araçları",
+  "scripts": {
+    "ac": "node deneme/sunucu.cjs",
+    "sayfalar": "node sayfa/vizyon.mjs && node sayfa/kural.mjs",
+    "kitaplik": "esbuild kitaplik/giris.js --bundle --minify --format=esm --legal-comments=inline --outfile=../sis/vendor/three.min.js && cp ../sis/vendor/three.min.js ../yakamoz/vendor/three.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.9.18"
+  }
+}
